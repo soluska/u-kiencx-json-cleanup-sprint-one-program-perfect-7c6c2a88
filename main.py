@@ -32,7 +32,9 @@ process.stdout.write(JSON.stringify(result));
 
 
 def main() -> None:
+    # Gate: the judged text must be 1..1000 UTF-8 characters.
     assert 1 <= len(PROGRAM) <= 1000, len(PROGRAM)
+    assert PROGRAM.strip(), "entry text must not be only whitespace"
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
